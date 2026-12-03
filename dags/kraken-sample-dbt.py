@@ -5,15 +5,15 @@ from airflow.sdk import DAG
 
 with DAG(
     dag_id='kraken-sample-dbt',
-    schedule='0 6 * * *',
+    schedule='30 6 * * *',
     start_date=datetime(2026, 11, 1),
     catchup=False,
     default_args={"retries": 2, "retry_delay": timedelta(minutes=5)},
-    tags=["kraken", 'commit:5b8d83d98cc24f758f5291852e6935cad8d4ab6b'],
+    tags=["kraken", 'commit:08fa79ffc5d46b3a534dfc6651d5b83fc0977021'],
 ):
     DockerOperator(
         task_id="run_job",
-        image='ghcr.io/kraken-macario-chevalier/kraken-sample-dbt:5b8d83d98cc24f758f5291852e6935cad8d4ab6b',
+        image='ghcr.io/kraken-macario-chevalier/kraken-sample-dbt:08fa79ffc5d46b3a534dfc6651d5b83fc0977021',
         execution_timeout=timedelta(minutes=30),
         mount_tmp_dir=False,
         auto_remove="success",
